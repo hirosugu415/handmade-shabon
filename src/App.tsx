@@ -68,7 +68,6 @@ const Header: FC = () => (
     color="inherit"
     elevation={2}
     sx={{
-      backgroundColor: '#ffffff',
       color: 'var(--text-h)',
     }}
   >
@@ -98,12 +97,15 @@ const Footer: FC = () => (
       py: 1,
       px: 2,
       mt: 'auto',
-      backgroundColor: baseTheme.palette.background.paper,
       textAlign: 'center',
     }}
   >
     <Container maxWidth="lg">
-      <Typography variant="body2" color="text.secondary">
+      <Typography
+        variant="body2"
+        sx={{
+          color: 'var(--text-h)',
+        }}>
         Contact: [example@example.com]
       </Typography>
     </Container>

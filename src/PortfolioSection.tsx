@@ -19,6 +19,7 @@ export const PortfolioSection: FC<PortfolioItemProps> = ({ item, index }) => {
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
   const { ref, controls } = useScrollAnimation();
+  const prefersDarkMode = useMediaQuery('(prefers-color-scheme: dark)');
 
   return (
     <motion.div
@@ -59,7 +60,7 @@ export const PortfolioSection: FC<PortfolioItemProps> = ({ item, index }) => {
                 [isEven ? 'left' : 'right']: 0,
                 fontSize: '12rem',
                 color: 'var(--text)',
-                opacity: 0.05, // 限界まで薄くして、あくまで「気配」にする
+                opacity: prefersDarkMode ? 0.15 : 0.05, // 限界まで薄くして、あくまで「気配」にする
                 fontFamily: '"Cormorant Garamond", serif',
                 zIndex: 0, // 文字の後ろに隠す
                 pointerEvents: 'none', // マウスで選択できないようにする
@@ -76,8 +77,8 @@ export const PortfolioSection: FC<PortfolioItemProps> = ({ item, index }) => {
                 pr: isEven ? 0 : 4, 
                 textAlign: isEven ? 'left' : 'right',
                 // 👇 左右のどちらかに細い縦線を引いて、要素を引き締める
-                borderLeft: isEven ? '1px solid rgba(0,0,0,0.1)' : 'none',
-                borderRight: !isEven ? '1px solid rgba(0,0,0,0.1)' : 'none',
+                borderLeft: isEven ? prefersDarkMode ? '1px solid rgba(255,255,255,0.2)' : '1px solid rgba(0,0,0,0.1)' : 'none',
+                borderRight: !isEven ? prefersDarkMode ? '1px solid rgba(255,255,255,0.2)' : '1px solid rgba(0,0,0,0.1)' : 'none',
               }}
             >
               
@@ -150,7 +151,7 @@ const portfolioItems = [
   {
     id: 3,
     title: 'ブックカバーB',
-    imageUrl: `${import.meta.env.BASE_URL}img/S__13787184_0.jpg`,
+    imageUrl: `${import.meta.env.BASE_URL}img/S__13787188_0.jpg`,
     description: '同じくちいかわのトートバッグをモチーフにした、遊び心のあるブックカバー。',
   },
   {
