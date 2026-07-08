@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState, type FC } from 'react';
+import { useMemo, type FC, type ReactNode } from 'react';
 import {
   ThemeProvider,
   createTheme,
@@ -8,16 +8,15 @@ import {
   Typography,
   Box,
   Container,
-  Grid,
-  Stack,
-  styled,
   useMediaQuery,
+  useTheme,
 } from '@mui/material';
 import { grey, amber } from '@mui/material/colors';
-import { motion, useAnimation, type Variant, type Transition } from 'framer-motion';
 import HeroVideo from './HeroVideo';
+import { AboutSection } from './UserProfile';
+import { PortfolioList } from './PortfolioSection';
 
-const theme = createTheme({
+const baseTheme = createTheme({
   palette: {
     mode: 'light',
     primary: grey,
@@ -32,9 +31,9 @@ const theme = createTheme({
     },
   },
   typography: {
-    fontFamily: '"Noto Serif JP", "Nunito Sans", sans-serif',
+    fontFamily: '"Cormorant Garamond", serif',
     h1: {
-      fontFamily: '"Playfair Display", serif',
+      fontFamily: '"Cormorant Garamond", serif',
       fontWeight: 400,
       textTransform: 'none',
       letterSpacing: '0.05em',
@@ -70,10 +69,21 @@ const Header: FC = () => (
     elevation={2}
     sx={{
       backgroundColor: '#ffffff',
-      color: 'var(--text-h)'
-    }}>
-    <Toolbar sx={{ justifyContent: 'left', py: 2 }}>
-      <Typography>
+      color: 'var(--text-h)',
+    }}
+  >
+    <Toolbar
+      sx={{
+        justifyContent: 'flex-start',
+        px: { xs: 2, sm: 3, md: 4 },
+        py: { xs: 1.25, md: 2 },
+        width: '100%',
+        maxWidth: 'lg',
+        mx: 'auto',
+        boxSizing: 'border-box',
+      }}
+    >
+      <Typography sx={{ fontSize: { xs: '0.95rem', md: '1rem' } }}>
         Petit marche
       </Typography>
     </Toolbar>
@@ -88,11 +98,11 @@ const Footer: FC = () => (
       py: 1,
       px: 2,
       mt: 'auto',
-      backgroundColor: theme.palette.background.paper,
+      backgroundColor: baseTheme.palette.background.paper,
       textAlign: 'center',
     }}
   >
-    <Container>
+    <Container maxWidth="lg">
       <Typography variant="body2" color="text.secondary">
         Contact: [example@example.com]
       </Typography>
@@ -100,175 +110,31 @@ const Footer: FC = () => (
   </Box>
 );
 
-// Styled Components for specific effects
-const MaskedImage = styled('img')({
-  width: '100%',
-  height: 'auto',
-  objectFit: 'cover',
-  display: 'block',
-  transition: 'transform 0.3s ease-out', // Smooth hover effect
-  '&:hover': {
-    transform: 'scale(1.02)',
-  },
-});
 
-const ImageContainer = styled(Box)<{ isEven: boolean }>(({ isEven }) => ({
-  position: 'relative',
-  '& img': {
-    [isEven ? 'maskImage' : '-webkitMaskImage']: isEven
-      ? `linear-gradient(to right, rgba(0,0,0,1) 0%, rgba(0,0,0,0) 100%)`
-      : `linear-gradient(to left, rgba(0,0,0,1) 0%, rgba(0,0,0,0) 100%)`,
-    [isEven ? '-webkitMaskImage' : 'maskImage']: isEven
-      ? `linear-gradient(to right, rgba(0,0,0,1) 0%, rgba(0,0,0,0) 100%)`
-      : `linear-gradient(to left, rgba(0,0,0,1) 0%, rgba(0,0,0,0) 100%)`,
-  },
-}));
-
-// Framer Motion Variants for scroll animation
-const scrollVariants: { [key: string]: Variant } = {
-  hidden: { opacity: 0, y: 50 },
-  visible: { opacity: 1, y: 0 },
-};
-
-const scrollTransition: Transition = {
-  duration: 1,
-  ease: [0.6, 0.05, -0.01, 0.9],
-};
-
-// Intersection Observer Hook for scroll animation
-const useScrollAnimation = () => {
-  const controls = useAnimation();
-  const ref = useRef<HTMLDivElement>(null);
-  const [hasAnimated, setHasAnimated] = useState(false);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting && !hasAnimated) {
-          controls.start('visible');
-          setHasAnimated(true);
-        }
-      },
-      { threshold: 0.1 } // Animate when 10% of the element is visible
-    );
-
-    if (ref.current) {
-      observer.observe(ref.current);
-    }
-
-    return () => {
-      if (ref.current) {
-        observer.unobserve(ref.current);
-      }
-    };
-  }, [controls, hasAnimated]);
-
-  return { ref, controls };
-};
-
-// Portfolio Section Component
-interface PortfolioItemProps {
-  item: {
-    id: number;
-    title: string;
-    imageUrl: string;
-    description: string;
-  };
-  index: number;
-}
-
-const PortfolioSection: FC<PortfolioItemProps> = ({ item, index }) => {
-  const isEven = index % 2 === 0;
-  const { ref, controls } = useScrollAnimation();
-
-  return (
-    <motion.div
-      ref={ref}
-      initial="hidden"
-      animate={controls}
-      variants={scrollVariants}
-      transition={scrollTransition}
-      style={{
-        minHeight: '45vh',
-        display: 'flex',
-        alignItems: 'center',
-      }}
-    >
-      <Container>
-        <Grid container spacing={8} sx={{ alignItems: 'center' }} direction={isEven ? 'row' : 'row-reverse'}>
-          <Grid size={{ xs: 12, md: 7 }}>
-            <ImageContainer isEven={isEven}>
-              <MaskedImage src={item.imageUrl} alt={item.title} />
-            </ImageContainer>
-          </Grid>
-          <Grid size={{ xs: 12, md: 5 }}>
-            <Stack spacing={2} sx={{ pl: isEven ? 4 : 0, pr: isEven ? 0 : 4, textAlign: 'left' }}>
-              <Typography variant="h4" component="h2" sx={{ textAlign: isEven ? 'left' : 'right' }}>
-                {item.title}
-              </Typography>
-              <Typography variant="body2" color="text.secondary" sx={{ lineHeight: 1.6, textAlign: isEven ? 'left' : 'right' }}>
-                {item.description}
-              </Typography>
-            </Stack>
-          </Grid>
-        </Grid>
-      </Container>
-    </motion.div>
-  );
-};
-
-// Portfolio List Component
-const portfolioItems = [
-  {
-    id: 1,
-    title: 'デニムのリメイクバッグ',
-    imageUrl: '/img/S__13787184_0.jpg',
-    description: '使い込まれたデニムをリメイクした、温かみのあるバッグ。特徴的なタグとリボンの要素をトリミングで表現。',
-  },
-  {
-    id: 2,
-    title: 'ブックカバーA',
-    imageUrl: '/img/S__13787200_0.jpg',
-    description: 'ちいかわのパッチワークが愛らしいブックカバー。タグの部分をトリミングで際立たせて。',
-  },
-  {
-    id: 3,
-    title: 'ブックカバーB',
-    imageUrl: '/img/S__13787184_0.jpg',
-    description: '同じくちいかわのトートバッグをモチーフにした、遊び心のあるブックカバー。',
-  },
-  {
-    id: 4,
-    title: 'ブックカバーC',
-    imageUrl: '/img/S__13787202_0.jpg',
-    description: 'うさぎの総柄が楽しいトートバッグ。ブックカバーとして、日常に彩りを。',
-  },
-  {
-    id: 5,
-    title: 'シンプルな手作り服',
-    imageUrl: '/img/S__13787198_0.jpg',
-    description: 'セーラーカラーのブラウス。シンプルながら、細部にまでこだわった手作りの一着。',
-  },
-  {
-    id: 6,
-    title: 'フェルトのケーキ',
-    imageUrl: '/img/S__13787207_0.jpg',
-    description: 'キウイが特徴的なフェルトのケーキ。他のケーキもトリミングで曖昧に溶け込ませた、夢のような一皿。',
-  },
-];
-
-const PortfolioList: FC = () => (
-  <Box component="section" sx={{ py: 0 }}>
-    {portfolioItems.map((item, index) => (
-      <PortfolioSection key={item.id} item={item} index={index} />
-    ))}
-  </Box>
-);
 
 const backgroundTextureCss = {
   backgroundColor: 'var(--bg)',
   backgroundSize: '5px 5px',
   backgroundPosition: '0 0',
+};
+
+const ResponsiveBoundary: FC<{ children: ReactNode }> = ({ children }) => {
+  const theme = useTheme();
+  const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
+
+  return (
+    <Box
+      sx={{
+        width: '100%',
+        maxWidth: isMobile ? 'sm' : 'lg',
+        mx: 'auto',
+        px: { xs: 2, sm: 3, md: 4 },
+        boxSizing: 'border-box',
+      }}
+    >
+      {children}
+    </Box>
+  );
 };
 
 // Appコンポーネントを丸ごと以下に差し替えます
@@ -277,7 +143,7 @@ const App: FC = () => {
   const prefersDarkMode = useMediaQuery('(prefers-color-scheme: dark)');
 
   // 判定に合わせてテーマを作成
-  const theme = useMemo(
+  const appTheme = useMemo(
     () =>
       createTheme({
         palette: {
@@ -320,7 +186,7 @@ const App: FC = () => {
   );
 
   return (
-    <ThemeProvider theme={theme}>
+    <ThemeProvider theme={appTheme}>
       <CssBaseline />
       <Box
         sx={{
@@ -331,9 +197,14 @@ const App: FC = () => {
         }}
       >
         <Header />
-        <Box>
+        <Box component="main" sx={{ pt: { xs: 7, md: 8 } }}>
           <HeroVideo />
-          <PortfolioList />
+          <ResponsiveBoundary>
+            <PortfolioList />
+          </ResponsiveBoundary>
+          <ResponsiveBoundary>
+            <AboutSection />
+          </ResponsiveBoundary>
         </Box>
         <Footer />
       </Box>

@@ -13,11 +13,11 @@ export default function HeroVideo(): JSX.Element {
       sx={{
         position: 'relative',
         width: '100%',
-        height: '100vh', // 画面の高さ100%分（画面まるまる）使う設定
+        height: { xs: '80vh', md: '100vh' }, // 画面の高さ100%分（画面まるまる）使う設定
         overflow: 'hidden', // 枠からはみ出た動画を切り取る
         WebkitMaskImage: 'linear-gradient(to bottom, black 0%, black 90%, transparent 100%)',
         maskImage: 'linear-gradient(to bottom, black 0%, black 90%, transparent 100%)',
-        mb:10
+        mb: { xs: 6, md: 10 },
       }}
     >
       {/* 1. 背景の動画部分 */}
@@ -37,7 +37,7 @@ export default function HeroVideo(): JSX.Element {
         }}
       >
         {/* publicフォルダに置いた動画の名前を指定します */}
-        <source src="/video/shabon-video.mp4" type="video/mp4" />
+        <source src={`${import.meta.env.BASE_URL}video/shabon-video.mp4`} type="video/mp4" />
       </video>
 
       {/* 2. 動画を「やや白くする」ための半透明のカバー（オーバーレイ） */}
@@ -67,10 +67,10 @@ export default function HeroVideo(): JSX.Element {
           {/* <Typography variant="h1" color="text.primary">Welcome to Petit marche</Typography>  */}
        <Box
           component="img"
-          src="/img/hero.png" // publicフォルダにロゴファイルを置いてください
+          src={`${import.meta.env.BASE_URL}img/hero.png`} // publicフォルダにロゴファイルを置いてください
           alt="Shabon Petit marché Logo"
           sx={{
-            width: '80%', // ロゴの横幅を調整（お好みに合わせて変更してください）
+            width: { xs: '92%', sm: '80%' }, // ロゴの横幅を調整（お好みに合わせて変更してください）
             maxWidth: '700px', // ロゴが大きくなりすぎないように制限
             height: 'auto',
           }}
