@@ -11,55 +11,9 @@ import {
   useMediaQuery,
   useTheme,
 } from '@mui/material';
-import { grey, amber } from '@mui/material/colors';
 import HeroVideo from './HeroVideo';
 import { AboutSection } from './UserProfile';
 import { PortfolioList } from './PortfolioSection';
-
-const baseTheme = createTheme({
-  palette: {
-    mode: 'light',
-    primary: grey,
-    secondary: amber,
-    background: {
-      default: '#fbfaf5', // Off-white with a touch of paper texture warmth
-      paper: '#fff',
-    },
-    text: {
-      primary: '#555555', // 洗練されたダークグレー
-      secondary: '#4a4a4a', // More dark gray
-    },
-  },
-  typography: {
-    fontFamily: '"Cormorant Garamond", serif',
-    h1: {
-      fontFamily: '"Cormorant Garamond", serif',
-      fontWeight: 400,
-      textTransform: 'none',
-      letterSpacing: '0.05em',
-    },
-    h2: {
-      // 👇 ここを書き換えます！
-      fontFamily: '"Cormorant Garamond", "Noto Serif JP", serif',
-      fontWeight: 300,        // 限界まで細くして上品さを出します
-      fontSize: '1.75rem',    // ほどよい存在感の大きさに
-      letterSpacing: '0.06em', // 文字の間隔を少し広げて、ゆったりとした贅沢な余白感を演出します
-      lineHeight: 1.4,
-    },
-    body1: {
-      fontWeight: 300,
-      fontSize: '1rem',
-      lineHeight: 1.6,
-    },
-    body2: {
-      fontWeight: 200,
-      fontSize: '0.875rem',
-      lineHeight: 1.5,
-    },
-  },
-});
-
-// --- Components ---
 
 // Header
 const Header: FC = () => (
